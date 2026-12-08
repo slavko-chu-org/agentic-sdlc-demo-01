@@ -1,13 +1,12 @@
 # Support
 
-## How to file issues and get help
+This is an independently maintained educational demo, not a GitHub-supported
+product or a production crowdfunding service. No response SLA is offered.
 
-This project uses GitHub issues to track bugs and feature requests. Please search the existing issues before filing new issues to avoid duplicates. For new issues, file your bug or feature request as a new issue.
+Search [this repository's issues](https://github.com/slavko-chu-org/agentic-sdlc-demo/issues)
+before opening a new question, bug report or feature request. Include safe
+reproduction steps and actual command output, but never credentials or personal
+data. See [SECURITY.md](SECURITY.md) for sensitive reports.
 
-For help or questions about using this project, please [file an issue](https://github.com/github-samples/tailspin-toys/issues).
-
-**Tailspin Toys** is a sample/template project maintained by GitHub staff and the community. We will do our best to respond to support, feature requests, and community questions in a timely manner.
-
-## GitHub Support Policy
-
-Support for this project is limited to the resources listed above.
+Upstream attribution is in [UPSTREAM.md](UPSTREAM.md); do not send demo-specific
+support requests or rehearsal PRs to the upstream project.

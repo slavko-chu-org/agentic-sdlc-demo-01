@@ -1,31 +1,17 @@
-Thanks for helping make GitHub safe for everyone.
+# Security
 
-## Security
+This repository is an educational, static localhost sample, not a production
+service. It requires no secrets and is not maintained by GitHub's product
+security team. Do not enter real customer information, credentials or payment
+details into the demo or its tools.
 
-GitHub takes the security of our software products and services seriously, including all of the open source code repositories managed through our GitHub organizations, such as [GitHub](https://github.com/GitHub).
+Do not publish sensitive vulnerability details, credentials or personal data
+in public issues, PRs or browser screenshots. If GitHub shows **Report a
+vulnerability** in this repository's Security tab, use that private flow.
+Otherwise contact the repository owner through an established private channel
+before sharing sensitive details. Private reporting availability is controlled
+by the owner; committing this document does not enable it.
 
-Even though [open source repositories are outside of the scope of our bug bounty program](https://bounty.github.com/index.html#scope) and therefore not eligible for bounty rewards, we will ensure that your finding gets passed along to the appropriate maintainers for remediation. 
-
-## Reporting Security Issues
-
-If you believe you have found a security vulnerability in any GitHub-owned repository, please report it to us through coordinated disclosure.
-
-**Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.**
-
-Instead, please send an email to opensource-security[@]github.com.
-
-Please include as much of the information listed below as you can to help us better understand and resolve the issue:
-
-  * The type of issue (e.g., buffer overflow, SQL injection, or cross-site scripting)
-  * Full paths of source file(s) related to the manifestation of the issue
-  * The location of the affected source code (tag/branch/commit or direct URL)
-  * Any special configuration required to reproduce the issue
-  * Step-by-step instructions to reproduce the issue
-  * Proof-of-concept or exploit code (if possible)
-  * Impact of the issue, including how an attacker might exploit the issue
-
-This information will help us triage your report more quickly.
-
-## Policy
-
-See [GitHub's Safe Harbor Policy](https://docs.github.com/en/github/site-policy/github-bug-bounty-program-legal-safe-harbor#1-safe-harbor-terms)
+Report non-sensitive setup problems in this repository's issue tracker.
+If an issue affects an upstream dependency, follow that dependency's own
+security policy rather than treating this repository as its security contact.

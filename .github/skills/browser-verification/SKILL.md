@@ -5,7 +5,8 @@ description: Verify Tailspin Toys UI changes with localhost-only Playwright MCP 
 
 1. Read the issue acceptance criteria and existing `e2e-tests/` coverage.
 2. Use Node from `.nvmrc`; run `npm ci` and
-   `npx playwright install chromium` if dependencies/browser are absent.
+   `npx playwright install chromium` plus `npm run mcp:install` if
+   dependencies/browsers are absent.
 3. Start `npm run dev` in a dedicated terminal. Confirm http://localhost:4321
    responds. Use only this loopback origin; do not log in or reuse a personal
    browser/profile. Stop if navigation leaves loopback.
@@ -13,6 +14,8 @@ description: Verify Tailspin Toys UI changes with localhost-only Playwright MCP 
    snapshot, and exercise the exact requested interaction. Verify keyboard
    access, expected result, empty/reset behavior, and a 390px mobile viewport.
    Capture a screenshot under gitignored `.playwright-mcp/` when useful.
+   When specifying an output filename, include that directory explicitly,
+   for example `.playwright-mcp/search-mobile.png`.
    Origin allowlists are defense-in-depth, not a security sandbox.
 5. Add focused Playwright assertions in `e2e-tests/`; use roles/labels and
    auto-retrying assertions, not sleeps.
