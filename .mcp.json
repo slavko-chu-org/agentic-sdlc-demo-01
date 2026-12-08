@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--no-install",
+        "playwright-mcp",
+        "--config", "playwright-mcp.config.json",
+        "--isolated",
+        "--block-service-workers",
+        "--allowed-origins", "http://localhost:4321;http://127.0.0.1:4321",
+        "--output-dir", ".playwright-mcp"
+      ],
+      "tools": ["*"]
+    }
+  }
+}

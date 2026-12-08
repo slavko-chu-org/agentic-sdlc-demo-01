@@ -24,4 +24,20 @@ test.describe('Home Page', () => {
     // Check that the welcome message is present using more specific locator
     await expect(page.getByText('Find your next game! And maybe even back one! Explore our collection!')).toBeVisible();
   });
+
+  test('should render without external network resources', async ({ page }) => {
+    const externalRequests: string[] = [];
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname !== 'localhost') {
+        externalRequests.push(url.origin);
+        return route.abort();
+      }
+      return route.continue();
+    });
+
+    await page.reload();
+    await expect(page.getByTestId('game-card').first()).toBeVisible();
+    expect(externalRequests).toEqual([]);
+  });
 });

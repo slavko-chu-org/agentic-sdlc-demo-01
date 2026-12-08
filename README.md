@@ -1,118 +1,95 @@
-# Tailspin Toys
+# Agentic SDLC demo: Tailspin Toys
 
-Tailspin Toys is a crowdfunding platform for games with a developer theme. The project is a website for a fictional game crowd-funding company, built as a single [Astro](https://astro.build/) site (fully prerendered/static output) styled with [Tailwind CSS](https://tailwindcss.com/). Its data lives in a local SQLite database accessed through [Drizzle ORM](https://orm.drizzle.team/) and Node.js's built-in SQLite driver; pages query the database directly in frontmatter at build time, so there is no separate backend service.
+A runnable, no-secrets game-catalog demo for **issue -> plan -> implementation ->
+browser verification -> PR/CI -> human review**. Built with Astro/TypeScript,
+Tailwind CSS, local SQLite/Drizzle, Vitest and Playwright. This is the JavaScript
+ecosystem, not a plain-JavaScript project.
 
-## Architecture
+Derived from the MIT-licensed [github-samples/tailspin-toys](https://github.com/github-samples/tailspin-toys),
+also used by [github-samples/copilot-workshops](https://github.com/github-samples/copilot-workshops).
+The app and tests are retained; this copy replaces upstream workshop automation.
+See [UPSTREAM.md](UPSTREAM.md) and [LICENSE](LICENSE).
 
-- **Astro 7** — pages, layouts, components, and routing. `output: 'static'`, so the whole site is prerendered to HTML at build time.
-- **Drizzle ORM + Node SQLite** — the data layer. The schema lives in `db/schema.ts`; data is seeded from `db/games.csv`. Migrations are managed with `drizzle-kit`.
-- **Tailwind CSS v4** — styling via utility classes (dark theme).
-- **Vitest** — unit tests for the data layer and pure transforms.
-- **Playwright** — end-to-end tests run against the built static site.
+## Run locally
 
-Development commands are defined in `package.json`: npm runs Astro for the dev server, static build, and preview. The `predev` and `prebuild` npm hooks run the TypeScript database migration and seed tasks in `db/`, writing to the gitignored `tailspin.db` file.
-
-## Using this template
-
-This repository is a GitHub template. When you create a new repository from it, a one-time **Bootstrap template issues** workflow (`.github/workflows/bootstrap-issues.yml`) runs automatically on the first push to `main` and opens a set of starter issues describing suggested first features. Each issue is defined by a Markdown file in `.github/bootstrap-issues/` — the first heading becomes the issue title and the remaining content becomes the body — so you can edit, add, or remove files there to control which issues are created.
-
-The workflow only runs on repositories created from the template (the `if: ${{ !github.event.repository.is_template }}` guard skips the template itself), and after creating the issues it removes itself and the `.github/bootstrap-issues/` folder in a cleanup commit so it never runs again.
-
-## Weekly workshop PR triage
-
-The [weekly cloud workflow](.github/workflows/weekly-workshop-triage.md) runs every Monday at 08:00 UTC and supports manual dispatch. It reads outside-contributor PRs as untrusted data, with read access scoped to this repository and the [workshop curriculum](https://github.com/github-samples/copilot-workshops). It can only close clearly misplaced workshop PRs with an explanation or add `needs-maintainer-screening` for human review. Maintainer and bot PRs are exempt; issues are not triaged. Threat detection remains enabled. The triager never approves or merges PRs.
-
-## Getting started
-
-Install dependencies once with [Node.js LTS](https://nodejs.org/), version 22.23.4 or later:
+Prerequisites: Git, **Node 24.23.0**, npm (bundled with Node), and a browser.
+`nvm` is optional; if installed, `nvm install && nvm use` selects `.nvmrc`.
+No account, API key, `.env`, external database, or container is needed for the app.
 
 ```bash
+git clone https://github.com/slavko-chu-org/agentic-sdlc-demo.git
+cd agentic-sdlc-demo
 npm ci
-npx playwright install chromium   # only needed to run the E2E tests
-```
-
-### npm registry
-
-Cloud dependency installation uses [public npm](https://registry.npmjs.org/). GitHub Actions and Copilot setup set `NPM_CONFIG_REGISTRY` to public npm. Committed lockfiles must contain only public npm tarball URLs; CI rejects other tarball origins.
-
-## Launch the site
-
-```bash
+npx playwright install chromium
+npm run mcp:install
 npm run dev
 ```
 
-`predev` migrates and seeds the local database first. Then navigate to the [website](http://localhost:4321) to see the site!
+Open **http://localhost:4321**. On Linux, use
+`npx playwright install --with-deps chromium` and
+`npm run mcp:install -- --with-deps` for browser OS dependencies.
+`mcp:install` installs the locked MCP package's Chromium revision, which may
+differ from the test runner's. Both are cached outside the repository.
 
-To preview a production build instead:
+`predev` and `prebuild` migrate and seed gitignored `tailspin.db` from synthetic
+`db/games.csv`. Ratings are deterministic; no live service is contacted.
+System fonts keep rendering independent of external network resources.
+The output is static HTML, not a functioning crowdfunding/payment service.
 
-```bash
-npm run build      # prebuild migrates + seeds, then builds the static site
-npm run preview
-```
+## Verify the baseline
 
-## Database
-
-The SQLite database is built from `db/games.csv` — there is no live data to migrate.
-
-The legacy `@esbuild-kit/core-utils` dependency used by `drizzle-kit` is scoped to patched `esbuild` 0.25.12 through [`package.json`](package.json). Other esbuild consumers keep their own dependency ranges.
-
-```bash
-npm run db:generate   # generate a migration after editing db/schema.ts
-npm run db:migrate    # apply migrations
-npm run db:seed       # seed from games.csv (idempotent)
-npm run db:setup      # migrate + seed (run automatically by predev/prebuild)
-npm run db:export     # write the seeded catalog to db/catalog.json
-```
-
-> [!NOTE]
-> Seeding is idempotent — it skips games that already exist (matched by title) rather than reconciling changed rows. CI always starts from a clean database, so it reflects `games.csv` exactly. Locally, if you edit or remove rows in `games.csv`, delete `tailspin.db` and re-run `npm run db:setup` to fully regenerate.
-
-## Running tests
+Stop `npm run dev` first (Ctrl-C in its terminal). E2E always starts its own
+production build/preview and fails rather than silently reusing port 4321.
 
 ```bash
-npm run test:unit   # Vitest unit tests (transforms + data-access helpers)
-npm run test:e2e    # Playwright E2E tests (builds + previews the static site first)
-```
-
-CI runs the E2E suite in the official Playwright container, with its image tag derived from the exact `@playwright/test` version in `package-lock.json` so the preinstalled browsers match the test runner.
-
-## Linting
-
-The frontend uses ESLint to enforce code quality across TypeScript and Astro files. Run it with:
-
-```bash
+npm run typecheck:all
 npm run lint
+npm run test:unit
+npm run demo:validate
+npm run test:e2e
 ```
 
-ESLint is also run automatically in CI on pull requests to `main`.
-
-## Type checking
-
-The project runs on **TypeScript 7** (the native Go compiler, `tsgo`) for type checking, adopted side-by-side via the [`@typescript/native-preview`](https://www.npmjs.com/package/@typescript/native-preview) package. The classic `typescript` package is intentionally kept at v6 so ESLint + `typescript-eslint` and `astro check` keep working unchanged — TypeScript 7's programmatic API isn't ready for those tools yet.
+E2E includes `npm run build`, game navigation and axe accessibility checks.
+To inspect production output manually:
 
 ```bash
-npm run typecheck        # tsgo (TS 7) type-checks the pure TypeScript (db/, src/lib/, src/types/, configs, tests)
-npm run typecheck:astro  # astro sync + astro check type-check .astro files (on the classic TypeScript package)
-npm run typecheck:all    # both of the above
+npm run build
+npm run preview -- --host localhost
 ```
 
-`tsgo` runs against [`tsconfig.tsgo.json`](tsconfig.tsgo.json), a scoped config that excludes `.astro` files (which the native compiler doesn't understand). Type checking runs automatically in CI on pull requests to `main`.
+## Copilot demo kit
 
-> [!NOTE]
-> The native compiler is used only for type checking (`--noEmit`); the site is still built by `astro build` (Vite/esbuild). The classic `typescript` package stays on v6 until `typescript-eslint` and `@astrojs/check` support the native API (~TS 7.1); a Dependabot `ignore` in `.github/dependabot.yml` holds the classic `typescript@7` bump until then.
+| File | Purpose |
+|---|---|
+| `.github/copilot-instructions.md` | Commands, architecture and safety boundaries |
+| `.github/instructions/` | UI/browser and deterministic-data guidance |
+| `.github/agents/` | Read-only planner/reviewer and scoped implementation agent |
+| `.github/skills/` | Repeatable delivery and browser-verification workflows |
+| `.vscode/mcp.json` | Editor-managed VS Code Playwright MCP configuration |
+| `.mcp.json` | Current native Copilot harness MCP configuration |
+| `playwright-mcp.config.json` | Headed, isolated local Chromium configuration |
+| `.github/workflows/run-tests.yml` | Read-only, SHA-pinned Actions CI |
+| `.github/workflows/copilot-setup-steps.yml` | Cloud-agent dependency/browser setup |
 
-## License 
+Use the [20-minute runbook](docs/demo-runbook.md), including exact prompts,
+activation steps, time-box fallback and non-destructive rehearsal/reset guidance.
+Open [demo issues](https://github.com/slavko-chu-org/agentic-sdlc-demo/issues)
+are intentionally **not implemented** in the baseline.
 
-This project is licensed under the terms of the MIT open source license. Please refer to the [LICENSE](./LICENSE) for the full terms.
+**Committed is not enabled:** a Copilot entitlement, organization/repository
+cloud-agent access, VS Code workspace/server trust and tool approvals remain
+user-controlled. Editor MCP files do not configure GitHub cloud-agent MCP.
+No agents have been assigned, PRs opened, deployment configured, paid services
+provisioned, approvals weakened or automatic merge enabled.
 
-## Maintainers 
+## Layout
 
-You can find the list of maintainers in [CODEOWNERS](./.github/CODEOWNERS).
+- `src/pages/`, `src/components/`, `src/styles/`: static Astro UI and Tailwind.
+- `src/lib/`, `src/types/`: typed data helpers and models.
+- `db/`: Drizzle schema/migrations, synthetic CSV and deterministic transforms.
+- `e2e-tests/`: Chromium navigation and accessibility checks.
+- `*.test.ts`: co-located Vitest tests with in-memory SQLite.
 
-## Support
-
-This project is provided as-is, and may be updated over time. If you have questions, please open an issue.
-
-## Disclaimer
-
-This app is not intended for use in a production environment, nor is it built as an example of what a production app should look like.
+Seeding is idempotent by game title, not a CSV reconciliation. After editing
+seed data, use a fresh clone for a clean baseline rather than deleting a user's
+database. This is educational sample software, not production guidance.

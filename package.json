@@ -24,7 +24,9 @@
     "typecheck": "tsgo --noEmit -p tsconfig.tsgo.json",
     "typecheck:astro": "astro sync && astro check",
     "typecheck:all": "npm run typecheck && npm run typecheck:astro",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "demo:validate": "node scripts/validate-demo.mjs",
+    "mcp:install": "node scripts/install-mcp-browser.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -41,6 +43,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/mcp": "0.0.86",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
@@ -52,6 +55,7 @@
     "tailwindcss": "^4.3.1",
     "tsx": "^4.23.15",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "yaml": "2.9.1"
   }
 }

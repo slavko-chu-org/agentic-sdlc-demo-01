@@ -17,8 +17,12 @@ node_modules/
 db/catalog.json
 
 # environment variables
-.env
-.env.production
+.env*
+!.env.example
+*.db-*
+/playwright/.auth/
+/.playwright-mcp/
+/browser-profile/
 
 # logs
 npm-debug.log*
